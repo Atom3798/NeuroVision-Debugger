@@ -1,0 +1,17 @@
+neurovision-debugger/
+│── README.md
+│── requirements.txt
+│── .gitignore
+│── setup.py
+│
+├── neurovision/
+│   ├── __init__.py
+│   ├── exporter.py        # PyTorch → ONNX exporter
+│   ├── ort_runner.py      # ONNX Runtime inference runner
+│   ├── profiler.py        # latency / throughput / memory profiler
+│   ├── report.py          # summary + CSV/Markdown reports
+│   └── pipeline.py        # CLI orchestrator
+│
+└── scripts/
+    ├── export_to_onnx.py  # simple CLI to export a torch model
+    └── profile_onnx.py    # simple CLI to profile an ONNX model
