@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroVision Debugger</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+        <circle cx="7" cy="10" r="3" fill="#22d3ee"/>
+        <circle cx="7" cy="20" r="3" fill="#22d3ee"/>
+        <circle cx="7" cy="30" r="3" fill="#22d3ee"/>
+        <circle cx="20" cy="7"  r="3" fill="#a78bfa"/>
+        <circle cx="20" cy="20" r="3" fill="#a78bfa"/>
+        <circle cx="20" cy="33" r="3" fill="#a78bfa"/>
+        <circle cx="33" cy="13" r="3" fill="#22d3ee"/>
+        <circle cx="33" cy="27" r="3" fill="#22d3ee"/>
+        <line x1="10" y1="10" x2="17" y2="7"  stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="10" x2="17" y2="20" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="20" x2="17" y2="7"  stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="20" x2="17" y2="20" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="20" x2="17" y2="33" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="30" x2="17" y2="20" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="10" y1="30" x2="17" y2="33" stroke="#22d3ee" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="23" y1="7"  x2="30" y2="13" stroke="#a78bfa" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="23" y1="20" x2="30" y2="13" stroke="#a78bfa" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="23" y1="20" x2="30" y2="27" stroke="#a78bfa" stroke-width="0.8" stroke-opacity="0.4"/>
+        <line x1="23" y1="33" x2="30" y2="27" stroke="#a78bfa" stroke-width="0.8" stroke-opacity="0.4"/>
+      </svg>
+      <span class="brand-name">NeuroVision Debugger</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="export" onclick="switchTab('export')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        Export
+      </button>
+      <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Profile
+      </button>
+      <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+        History
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- ══════════════════════════ EXPORT ══════════════════════════ -->
+    <section id="export-panel" class="tab-panel active">
+      <header class="panel-header">
+        <div>
+          <h1>PyTorch → ONNX Export</h1>
+          <p>Convert a torchvision model to ONNX for cross-platform deployment</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="model-select">Model Architecture</label>
+            <div class="select-wrapper">
+              <select id="model-select"></select>
+              <svg class="select-arrow" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="opset">Opset Version</label>
+            <input type="number" id="opset" value="17" min="11" max="20" />
+          </div>
+
+          <div class="form-group">
+            <label>Input Shape&ensp;<span class="dim-hint">B × C × H × W</span></label>
+            <div class="shape-inputs">
+              <div class="shape-field"><span class="dim-tag">B</span><input type="number" id="export-B" value="1" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">C</span><input type="number" id="export-C" value="3" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">H</span><input type="number" id="export-H" value="224" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">W</span><input type="number" id="export-W" value="224" min="1" /></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-primary" id="export-btn" onclick="startExport()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            Export Model
+          </button>
+        </div>
+      </div>
+
+      <div id="export-status" class="hidden"></div>
+    </section>
+
+    <!-- ══════════════════════════ PROFILE ══════════════════════════ -->
+    <section id="profile-panel" class="tab-panel">
+      <header class="panel-header">
+        <div>
+          <h1>ONNX Model Profiler</h1>
+          <p>Measure latency, throughput, and memory across execution providers</p>
+        </div>
+      </header>
+
+      <div class="card">
+        <div id="dropzone" class="dropzone" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept=".onnx" hidden onchange="handleFileSelect(this.files[0])" />
+          <div id="dropzone-content">
+            <svg class="upload-icon" viewBox="0 0 48 48" fill="none">
+              <path d="M24 32V8M24 8L14 18M24 8L34 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36v4a4 4 0 004 4h24a4 4 0 004-4v-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <p class="upload-title">Drop your ONNX model here</p>
+            <p class="upload-sub">or click to browse &nbsp;·&nbsp; <code>.onnx</code> files only</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label>Execution Provider</label>
+            <div class="provider-toggle">
+              <label class="provider-opt">
+                <input type="radio" name="provider" value="cpu" checked />
+                <span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                  CPU
+                </span>
+              </label>
+              <label class="provider-opt">
+                <input type="radio" name="provider" value="cuda" />
+                <span>
+                  <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                  CUDA
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Input Shape&ensp;<span class="dim-hint">B × C × H × W</span></label>
+            <div class="shape-inputs">
+              <div class="shape-field"><span class="dim-tag">B</span><input type="number" id="profile-B" value="1" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">C</span><input type="number" id="profile-C" value="3" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">H</span><input type="number" id="profile-H" value="224" min="1" /></div>
+              <div class="shape-field"><span class="dim-tag">W</span><input type="number" id="profile-W" value="224" min="1" /></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prof-runs">Profiling Runs</label>
+            <input type="number" id="prof-runs" value="200" min="10" max="5000" />
+          </div>
+          <div class="form-group">
+            <label for="prof-warmup">Warmup Iterations</label>
+            <input type="number" id="prof-warmup" value="20" min="0" />
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn-primary" id="profile-btn" onclick="startProfile()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z" clip-rule="evenodd"/></svg>
+            Run Profile
+          </button>
+        </div>
+      </div>
+
+      <div id="profile-status" class="hidden"></div>
+    </section>
+
+    <!-- ══════════════════════════ HISTORY ══════════════════════════ -->
+    <section id="history-panel" class="tab-panel">
+      <header class="panel-header">
+        <div>
+          <h1>Job History</h1>
+          <p>Past export and profiling runs from this session</p>
+        </div>
+        <button class="btn-ghost" onclick="loadHistory()">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+          Refresh
+        </button>
+      </header>
+      <div id="history-list">
+        <div class="empty-state">No jobs yet. Run an export or profile to see history.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

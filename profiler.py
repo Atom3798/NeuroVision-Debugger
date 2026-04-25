@@ -36,7 +36,7 @@ def profile_session(
     input_shape: e.g. (batch, 3, 224, 224)
     """
     import numpy as np
-    from .ort_runner import run_inference
+    from runner import run_inference
 
     # Warmup
     warm = np.random.randn(*input_shape).astype(np.float32)
