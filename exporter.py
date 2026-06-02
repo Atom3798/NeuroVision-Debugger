@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Tuple, Optional, Iterable
 import torch
 import torch.nn as nn
@@ -15,6 +16,7 @@ def export_torch_to_onnx(
     """
     Export a PyTorch model to ONNX with sensible defaults for cross-platform deployment.
     """
+    Path(onnx_path).parent.mkdir(parents=True, exist_ok=True)
     model = model.eval() if use_eval else model
     dummy = torch.randn(*input_shape)
 
