@@ -118,6 +118,8 @@ async def start_profile(
     runs: int = Form(200),
     warmup: int = Form(20),
 ):
+    if provider not in ("cpu", "cuda"):
+        raise HTTPException(400, f"Invalid provider '{provider}'. Must be 'cpu' or 'cuda'.")
     job = _new_job("profile", onnx_file.filename or "model.onnx")
     onnx_path = str(ARTIFACTS / f"{job['id']}_upload.onnx")
     with open(onnx_path, "wb") as f:
@@ -167,7 +169,7 @@ def _run_profile(job_id, onnx_path, provider, batch, channels, height, width, ru
                 "std_ms": round(float(arr.std()), 3),
                 "p50_ms": round(float(np.percentile(arr, 50)), 3),
                 "p95_ms": round(float(np.percentile(arr, 95)), 3),
-                "throughput_rps": round(float(batch * 1000.0 / arr.mean()), 2),
+                "throughput_rps": round(float(batch * 1000.0 / arr.mean()) if arr.mean() > 0 else 0.0, 2),
                 "start_rss_mb": round(start_rss, 1),
                 "peak_rss_mb": round(peak_rss, 1),
                 "input_shape": list(input_shape),
