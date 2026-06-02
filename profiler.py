@@ -35,7 +35,6 @@ def profile_session(
     Profiles latency and memory for an ORT session.
     input_shape: e.g. (batch, 3, 224, 224)
     """
-    import numpy as np
     from runner import run_inference
 
     # Warmup
